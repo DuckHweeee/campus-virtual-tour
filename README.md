@@ -1,4 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EIU Virtual Campus Tour 🏫
+
+A 3D interactive virtual campus tour built with Next.js and Three.js, featuring Block B8 as the first building.
+
+## 🚀 Technologies Used
+
+- **Next.js 14+** - React framework with App Router
+- **React Three Fiber** - React renderer for Three.js  
+- **@react-three/drei** - Helper components for R3F
+- **Three.js** - 3D graphics library
+- **TypeScript** - Type safety and better DX
+- **Tailwind CSS** - Utility-first CSS framework
+
+## 🎮 Features
+
+- **3D Campus Environment** - Interactive 3D scene with ground and skybox
+- **Orbit Controls** - Mouse/touch controls for camera rotation, zoom, and pan
+- **Interactive Buildings** - Click on Block B8 to view building information
+- **Hover Effects** - Visual feedback when hovering over buildings
+- **Responsive Design** - Works on desktop and mobile devices
+- **Smooth Animations** - Fluid camera movements and building interactions
+
+## 🎯 Core Components
+
+### Scene.tsx
+- Sets up the Three.js canvas and rendering context
+- Configures lighting (ambient + directional with shadows)
+- Includes ground plane with grid
+- Manages camera and orbit controls
+- Provides environment mapping for realistic lighting
+
+### BlockB8.tsx
+- 3D building model with windows, doors, and roof
+- Interactive hover and click states
+- Information panel popup on click
+- Smooth animations using useFrame hook
+
+### Navigation.tsx
+- User interface overlay with instructions
+- Control hints for better user experience
+
+## 🎮 Controls
+
+- **Mouse Drag** - Rotate camera around the scene
+- **Mouse Wheel** - Zoom in/out
+- **Click Buildings** - View building information
+- **Right Click + Drag** - Pan camera (desktop)
 
 ## Getting Started
 
@@ -8,29 +54,33 @@ First, run the development server:
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔧 Customization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding New Buildings
+1. Create a new component in `src/components/3d/`
+2. Follow the structure of `BlockB8.tsx`
+3. Import and add to the Scene component
+4. Position using the `position` prop
 
-## Learn More
+### Modifying Block B8
+- **Size**: Adjust `boxGeometry` args in the main building mesh
+- **Colors**: Change `meshPhongMaterial` color props
+- **Position**: Modify the position array `[x, y, z]`
+- **Windows**: Update the Array.from loops for different window layouts
 
-To learn more about Next.js, take a look at the following resources:
+## 🔮 Future Enhancements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] Add more campus buildings (Block A, C, Library, etc.)
+- [ ] Implement walking/FPS camera mode  
+- [ ] Add building interior views
+- [ ] Physics-based collision detection
+- [ ] Day/night cycle and weather effects
+- [ ] VR/AR support
 
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

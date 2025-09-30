@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# models
+/models
+
 # testing
 /coverage
 
